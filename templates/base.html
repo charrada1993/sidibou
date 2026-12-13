@@ -9,7 +9,7 @@
   <meta property="og:description" content="{{ pub_settings.tagline if pub_settings else 'Cuisine tunisienne & méditerranéenne' }}">
   <meta property="og:type" content="restaurant.restaurant">
   <meta property="og:image" content="{{ pub_settings.hero_image_url if pub_settings else '/static/images/hero.jpg' }}">
-  <link rel="icon" type="image/svg+xml" href="/static/images/logo.svg">
+  <link rel="icon" type="image/png" href="/static/images/logo-official.png">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -32,8 +32,8 @@
   <header class="site-header">
     <div class="container nav-inner">
       <a href="/?lang={{ lang or 'fr' }}" class="brand">
-        <img src="{{ pub_settings.logo_url if pub_settings else '/static/images/logo.svg' }}" alt="{{ pub_settings.name if pub_settings else 'Sidi Bou Saïd Resto' }}" class="brand-logo">
-        <span class="brand-name">{{ pub_settings.name if pub_settings else 'Sidi Bou Saïd Resto' }}</span>
+        <img src="{{ pub_settings.logo_url if pub_settings else '/static/images/logo-official.png' }}" alt="{{ pub_settings.name if pub_settings else 'Sidi Bousaid Resto-Café' }}" class="brand-logo" style="background:#fff; padding:2px;">
+        <span class="brand-name">{{ pub_settings.name if pub_settings else 'Sidi Bousaid Resto-Café' }}</span>
       </a>
 
       <nav aria-label="Main navigation">

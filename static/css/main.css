@@ -117,10 +117,13 @@ button, input, select, textarea {
 }
 
 .brand-logo {
-  width: 42px;
-  height: 42px;
-  border-radius: 12px;
-  object-fit: cover;
+  height: 44px;
+  width: auto;
+  max-width: 120px;
+  border-radius: 8px;
+  object-fit: contain;
+  background: var(--white);
+  padding: 2px 4px;
   box-shadow: var(--shadow-sm);
 }
 

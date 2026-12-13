@@ -16,7 +16,8 @@
 </head>
 <body>
   <div class="label">
-    <div class="brand">{{ settings.name if settings else 'Sidi Bou Saïd Resto' }}</div>
+    <img src="{{ settings.logo_url if settings else '/static/images/logo-official.png' }}" alt="Logo" style="width:140px; height:auto; margin:0 auto 0.6rem;">
+    <div class="brand">{{ settings.name if settings else 'Sidi Bousaid Resto-Café' }}</div>
     <div class="table-name">{{ table.name }}</div>
     <img src="{{ table.qr_image_url }}" alt="QR Code {{ table.name }}">
     <div class="hint">Scannez pour découvrir notre Smart Menu</div>

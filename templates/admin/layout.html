@@ -17,7 +17,7 @@
   <div class="admin-layout">
     <aside class="admin-sidebar">
       <div class="admin-brand">
-        <img src="/static/images/logo.svg" alt="Logo">
+        <img src="{{ settings.logo_url if settings else '/static/images/logo-official.png' }}" alt="Logo" style="background:#fff; padding:2px;">
         <div>
           <strong>{{ settings.name if settings else 'Sidi Bou Saïd' }}</strong>
           <div style="font-size:0.74rem; color:var(--gold);">Administration</div>

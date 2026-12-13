@@ -6,16 +6,16 @@ class RestaurantSettings(db.Model):
     __tablename__ = "restaurant_settings"
 
     id = db.Column(db.Integer, primary_key=True)
-    name = db.Column(db.String(120), nullable=False, default="Sidi Bou Saïd Resto")
-    tagline_fr = db.Column(db.String(200), default="Cuisine tunisienne & méditerranéenne — Menu digital intelligent")
-    tagline_en = db.Column(db.String(200), default="Tunisian & Mediterranean Dining — Smart Digital Menu")
-    tagline_ar = db.Column(db.String(200), default="مأكولات تونسية ومتوسطية — قائمة طعام رقمية ذكية")
-    description_fr = db.Column(db.Text, default="Bienvenue chez Sidi Bou Saïd Resto. Cette présentation utilise des informations configurables jusqu'à validation par le propriétaire.")
-    description_en = db.Column(db.Text, default="Welcome to Sidi Bou Saïd Resto. This description is configurable via the administration dashboard.")
-    description_ar = db.Column(db.Text, default="مرحباً بكم في مطعم سيدي بوسعيد. يمكن تعديل هذا الوصف من لوحة التحكم.")
-    logo_url = db.Column(db.String(255), default="/static/images/logo.svg")
-    hero_image_url = db.Column(db.String(255), default="/static/images/hero.png")
-    address = db.Column(db.String(255), default="")
+    name = db.Column(db.String(120), nullable=False, default="Sidi Bousaid Resto-Café")
+    tagline_fr = db.Column(db.String(200), default="Resto-Café • Marina Cap Monastir — Menu digital intelligent")
+    tagline_en = db.Column(db.String(200), default="Resto-Café • Marina Cap Monastir — Smart Digital Menu")
+    tagline_ar = db.Column(db.String(200), default="مطعم ومقهى سيدي بوسعيد • مارينا كاب المنستير — قائمة رقمية ذكية")
+    description_fr = db.Column(db.Text, default="Bienvenue chez Sidi Bousaid Resto-Café à Marina Cap Monastir. Cette présentation reste modifiable depuis l'espace Administration.")
+    description_en = db.Column(db.Text, default="Welcome to Sidi Bousaid Resto-Café at Marina Cap Monastir. This description is configurable via the administration dashboard.")
+    description_ar = db.Column(db.Text, default="مرحباً بكم في مطعم ومقهى سيدي بوسعيد في مارينا كاب المنستير. يمكن تعديل هذا الوصف من لوحة التحكم.")
+    logo_url = db.Column(db.String(255), default="/static/images/logo-official.png")
+    hero_image_url = db.Column(db.String(255), default="/static/images/hero.jpg")
+    address = db.Column(db.String(255), default="Marina Cap Monastir, Monastir, Tunisie")
     phone = db.Column(db.String(40), default="")
     whatsapp = db.Column(db.String(40), default="")
     email = db.Column(db.String(120), default="")
@@ -33,8 +33,8 @@ class RestaurantSettings(db.Model):
             "name": self.name,
             "tagline": getattr(self, f"tagline_{lang}", None) or self.tagline_fr or "",
             "description": getattr(self, f"description_{lang}", None) or self.description_fr or "",
-            "logo_url": self.logo_url or "/static/images/logo.svg",
-            "hero_image_url": self.hero_image_url or "/static/images/hero.png",
+            "logo_url": self.logo_url or "/static/images/logo-official.png",
+            "hero_image_url": self.hero_image_url or "/static/images/hero.jpg",
             "address": self.address or "",
             "phone": self.phone or "",
             "whatsapp": self.whatsapp or "",

@@ -8,12 +8,12 @@ This document captures the pre-implementation research for **Sidi Bou Saïd Rest
 ## 2. Research Status & Verified Information
 | Element | Status | Notes |
 | --- | --- | --- |
-| Project / Brand Name | Verified (from brief) | **Sidi Bou Saïd Resto** |
+| Project / Brand Name | Verified (from official logo) | **Sidi Bousaid Resto-Café** |
 | Instagram URL | Verified (from brief) | `https://www.instagram.com/sidibousaid_resto/` |
 | Direct Instagram Inspection | Unavailable | Chrome DevTools remote debugging was not active in this environment, and public web search returned no indexed bio, address, phone number, menu, or post details specifically for `@sidibousaid_resto`. |
-| Logo & Profile Picture | Missing | Needs owner upload via Admin → Settings. A refined geometric Mediterranean SVG monogram is used as a configurable placeholder. |
-| Biography & Positioning | Missing | Editable in Admin → Settings (`restaurant_description`). |
-| Address & Location | Missing | Not invented. Configurable placeholder shown until owner updates Admin → Settings. |
+| Logo & Profile Picture | Verified (uploaded by owner) | Official logo saved at `static/images/logo-official.png` (deep navy `#2B456A` & Mediterranean blue `#5D8DC4` scrollwork emblem). |
+| Biography & Positioning | Editable | Editable in Admin → Settings (`restaurant_description`). |
+| Address & Location | Verified (from official logo) | **Marina Cap Monastir, Monastir, Tunisie** |
 | Phone & WhatsApp Number | Missing | Not invented. WhatsApp sharing activates automatically once a valid number is configured in Admin → Settings. |
 | Opening Hours | Missing | Not invented. Editable in Admin → Settings. |
 | Actual Menu Items & Prices | Missing | Not invented as verified facts. Clearly flagged **demonstration data** (`is_demo = True`) is pre-loaded so the Smart Menu, filters, cart, ordering, QR, and analytics work end-to-end immediately. |
