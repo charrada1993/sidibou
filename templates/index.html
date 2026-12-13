@@ -1,0 +1,189 @@
+{% extends "base.html" %}
+{% block title %}{{ pub_settings.name }} — {{ t.hero.eyebrow }}{% endblock %}
+
+{% block head_extra %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Restaurant",
+  "name": {{ pub_settings.name | tojson }},
+  "description": {{ pub_settings.tagline | tojson }},
+  "servesCuisine": ["Tunisian", "Mediterranean"],
+  "sameAs": [{{ pub_settings.instagram_url | tojson }}]
+}
+</script>
+{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <img src="{{ pub_settings.hero_image_url or '/static/images/hero.jpg' }}" alt="Terrasse méditerranéenne inspirée de Sidi Bou Saïd (image illustrative)" class="hero-bg">
+  <div class="hero-overlay"></div>
+  <div class="container hero-content">
+    <div class="hero-eyebrow">
+      <span>✦</span> {{ t.hero.eyebrow }}
+    </div>
+    {% if active_table %}
+    <div style="margin-bottom:1rem;">
+      <span class="table-pill">📍 {{ t.hero.table_badge }} : {{ active_table.name }}</span>
+    </div>
+    {% endif %}
+    <h1>{{ pub_settings.name }}</h1>
+    <p>{{ pub_settings.tagline }}</p>
+    <div class="hero-cta-group">
+      <a href="/menu?lang={{ lang }}" class="btn btn-gold">{{ t.hero.cta_menu }} →</a>
+      <a href="#story" class="btn btn-outline">{{ t.hero.cta_story }}</a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-eyebrow">★</span>
+      <h2>{{ t.home.featured_title }}</h2>
+      <p>{{ t.home.featured_subtitle }}</p>
+      <div class="divider-gold"></div>
+    </div>
+
+    <div class="grid-3">
+      {% for dish in featured_dishes %}
+      <article class="dish-card">
+        <a href="/dish/{{ dish.id }}?lang={{ lang }}" class="dish-card-media">
+          <img src="{{ dish.image or '/static/images/dorade.jpg' }}" alt="{{ dish.name }}" loading="lazy">
+          <div class="card-badges">
+            {% if dish.badge_key %}<span class="badge badge-gold">{{ t.badges[dish.badge_key] if dish.badge_key in t.badges else dish.badge_key }}</span>{% endif %}
+            {% if dish.is_demo %}<span class="badge badge-demo">{{ t.menu.demo_tag }}</span>{% endif %}
+          </div>
+        </a>
+        <div class="dish-card-body">
+          <div class="dish-card-meta">
+            <span>{{ dish.category_name }}</span>
+            {% if dish.preparation_time %}<span>⏱ {{ dish.preparation_time }} {{ t.menu.prep_time }}</span>{% endif %}
+          </div>
+          <a href="/dish/{{ dish.id }}?lang={{ lang }}" class="dish-card-title">{{ dish.name }}</a>
+          <p class="dish-card-desc">{{ dish.short_description }}</p>
+          <div class="dish-card-footer">
+            <span class="price-tag">{{ dish.price }} {{ pub_settings.currency }}</span>
+            <a href="/dish/{{ dish.id }}?lang={{ lang }}" class="btn btn-outline-dark btn-sm">{{ t.menu.view_details }}</a>
+          </div>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+
+    <div style="text-align:center; margin-top:2.2rem;">
+      <a href="/menu?lang={{ lang }}" class="btn btn-primary">{{ t.home.view_full_menu }}</a>
+    </div>
+  </div>
+</section>
+
+<section class="section section-white" id="categories">
+  <div class="container">
+    <div class="section-header">
+      <h2>{{ t.home.categories_title }}</h2>
+      <div class="divider-gold"></div>
+    </div>
+    <div class="grid-3">
+      {% for cat in categories %}
+      <a href="/menu?lang={{ lang }}&category={{ cat.slug }}" class="cat-tile">
+        <strong>{{ cat.name }}</strong>
+        <span>{{ cat.description }}</span>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section" id="story">
+  <div class="container story-grid">
+    <div class="story-media">
+      <img src="/static/images/tea_dessert.jpg" alt="Thé à la menthe aux pignons et pâtisseries tunisiennes (image illustrative)" loading="lazy">
+    </div>
+    <div>
+      <span class="section-eyebrow">{{ t.home.story_eyebrow }}</span>
+      <h2 style="font-size:clamp(1.8rem, 3vw, 2.5rem); margin-bottom:1rem;">{{ t.home.story_title }}</h2>
+      <p style="color:var(--muted); margin-bottom:1.25rem;">{{ pub_settings.description }}</p>
+      <a href="/menu?lang={{ lang }}" class="btn btn-primary">{{ t.hero.cta_menu }}</a>
+    </div>
+  </div>
+</section>
+
+{% if special_offers %}
+<section class="section section-white">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-eyebrow">✦</span>
+      <h2>{{ t.home.offers_title }}</h2>
+      <div class="divider-gold"></div>
+    </div>
+    <div class="grid-3">
+      {% for dish in special_offers %}
+      <article class="dish-card">
+        <a href="/dish/{{ dish.id }}?lang={{ lang }}" class="dish-card-media">
+          <img src="{{ dish.image or '/static/images/couscous.jpg' }}" alt="{{ dish.name }}" loading="lazy">
+          <div class="card-badges">
+            <span class="badge badge-gold">{{ t.badges.offer }}</span>
+            {% if dish.is_demo %}<span class="badge badge-demo">{{ t.menu.demo_tag }}</span>{% endif %}
+          </div>
+        </a>
+        <div class="dish-card-body">
+          <h3 class="dish-card-title">{{ dish.name }}</h3>
+          <p class="dish-card-desc">{{ dish.short_description }}</p>
+          <div class="dish-card-footer">
+            <span class="price-tag">{{ dish.price }} {{ pub_settings.currency }}</span>
+            <a href="/menu?lang={{ lang }}" class="btn btn-primary btn-sm">{{ t.menu.add_to_cart }}</a>
+          </div>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<section class="section" id="gallery">
+  <div class="container">
+    <div class="section-header">
+      <h2>{{ t.home.gallery_title }}</h2>
+      <p>{{ t.home.gallery_note }}</p>
+      <div class="divider-gold"></div>
+    </div>
+    <div class="gallery-grid">
+      {% for dish in gallery_dishes %}
+      <a href="/dish/{{ dish.id }}?lang={{ lang }}" class="gallery-item">
+        <img src="{{ dish.image }}" alt="{{ dish.name }} ({{ t.menu.illustrative_img }})" loading="lazy">
+        <div class="gallery-caption">{{ dish.name }}</div>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section-navy" id="contact">
+  <div class="container">
+    <div class="section-header">
+      <h2 style="color:#fff;">{{ t.home.contact_title }}</h2>
+      <div class="divider-gold"></div>
+    </div>
+    <div class="grid-3">
+      <div class="info-card">
+        <h3>{{ t.home.address_label }}</h3>
+        <p>{{ pub_settings.address if pub_settings.address else t.home.address_missing }}</p>
+      </div>
+      <div class="info-card">
+        <h3>{{ t.home.phone_label }}</h3>
+        <p>{{ pub_settings.phone if pub_settings.phone else t.home.phone_missing }}</p>
+      </div>
+      <div class="info-card">
+        <h3>{{ t.home.hours_label }}</h3>
+        <p>{{ pub_settings.opening_hours if pub_settings.opening_hours else t.home.hours_missing }}</p>
+      </div>
+    </div>
+    {% if pub_settings.instagram_url %}
+    <div style="text-align:center; margin-top:2.2rem;">
+      <a href="{{ pub_settings.instagram_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-gold">{{ t.home.instagram_cta }} ↗</a>
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

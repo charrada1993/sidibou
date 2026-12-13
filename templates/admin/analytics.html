@@ -1,0 +1,36 @@
+{% extends "admin/layout.html" %}
+{% block title %}Analytique — Admin{% endblock %}
+{% block content %}
+<div class="admin-topbar">
+  <h1>Analytique (données réelles)</h1>
+  <select id="analyticsRange" class="form-control" style="max-width:180px;">
+    <option value="7">7 derniers jours</option>
+    <option value="30" selected>30 derniers jours</option>
+    <option value="90">90 derniers jours</option>
+  </select>
+</div>
+
+<div class="kpi-grid">
+  <div class="kpi-card"><div class="kpi-label">Commandes aujourd'hui</div><div class="kpi-value" id="anToday">—</div></div>
+  <div class="kpi-card"><div class="kpi-label">Commandes (7j)</div><div class="kpi-value" id="anWeek">—</div></div>
+  <div class="kpi-card"><div class="kpi-label">Commandes période</div><div class="kpi-value" id="anMonth">—</div></div>
+  <div class="kpi-card"><div class="kpi-label">Scans QR (total)</div><div class="kpi-value" id="anScans">—</div></div>
+</div>
+
+<section class="admin-panel">
+  <h2>Volume quotidien des commandes</h2>
+  <div class="chart-bars" id="ordersChart"></div>
+</section>
+
+<div class="form-grid">
+  <section class="admin-panel">
+    <h2 style="margin-bottom:.8rem;">Plats les plus commandés</h2>
+    <div class="table-wrap"><table class="data-table"><thead><tr><th>Plat</th><th>Qté</th><th>Total</th></tr></thead><tbody id="topOrderedBody"></tbody></table></div>
+  </section>
+  <section class="admin-panel">
+    <h2 style="margin-bottom:.8rem;">Catégories les plus consultées</h2>
+    <div class="table-wrap"><table class="data-table"><thead><tr><th>Catégorie</th><th>Plats</th><th>Vues</th></tr></thead><tbody id="topCatBody"></tbody></table></div>
+  </section>
+</div>
+{% endblock %}
+{% block scripts %}<script>window.AdminApp.initAnalyticsPage();</script>{% endblock %}

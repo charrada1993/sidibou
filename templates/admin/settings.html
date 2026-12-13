@@ -1,0 +1,44 @@
+{% extends "admin/layout.html" %}
+{% block title %}Paramètres — Admin{% endblock %}
+{% block content %}
+<div class="admin-topbar">
+  <h1>Paramètres du restaurant</h1>
+</div>
+
+<section class="admin-panel">
+  <form id="settingsForm" class="form-grid">
+    <div class="form-group"><label for="setName">Nom du restaurant</label><input id="setName" class="form-control"></div>
+    <div class="form-group"><label for="setCurrency">Devise</label><input id="setCurrency" class="form-control"></div>
+    <div class="form-group"><label for="setPhone">Téléphone</label><input id="setPhone" class="form-control" placeholder="+216 ..."></div>
+    <div class="form-group"><label for="setWhatsapp">Numéro WhatsApp</label><input id="setWhatsapp" class="form-control" placeholder="216..."></div>
+    <div class="form-group full"><label for="setAddress">Adresse</label><input id="setAddress" class="form-control" placeholder="Adresse complète du restaurant"></div>
+    <div class="form-group full"><label for="setHours">Horaires d'ouverture</label><input id="setHours" class="form-control" placeholder="Ex: Lun-Dim 12h00 - 23h30"></div>
+    <div class="form-group full"><label for="setInstagram">Lien Instagram</label><input id="setInstagram" class="form-control"></div>
+    <div class="form-group"><label for="setLogoUrl">URL du logo</label><input id="setLogoUrl" class="form-control" placeholder="/static/images/logo.svg"></div>
+    <div class="form-group"><label for="setLogoFile">Ou importer un logo</label><input id="setLogoFile" type="file" accept=".png,.jpg,.jpeg,.webp" class="form-control"></div>
+    <div class="form-group"><label for="setTaglineFr">Slogan (FR)</label><input id="setTaglineFr" class="form-control"></div>
+    <div class="form-group"><label for="setTaglineEn">Slogan (EN)</label><input id="setTaglineEn" class="form-control"></div>
+    <div class="form-group full"><label for="setTaglineAr">Slogan (AR)</label><input id="setTaglineAr" class="form-control" dir="rtl"></div>
+    <div class="form-group full"><label for="setDescFr">Présentation (FR)</label><textarea id="setDescFr" class="form-control" rows="2"></textarea></div>
+    <div class="form-group full"><label for="setDescEn">Présentation (EN)</label><textarea id="setDescEn" class="form-control" rows="2"></textarea></div>
+    <div class="form-group full"><label for="setDescAr">Présentation (AR)</label><textarea id="setDescAr" class="form-control" rows="2" dir="rtl"></textarea></div>
+    <div class="form-group"><label for="setDefaultLang">Langue par défaut</label>
+      <select id="setDefaultLang" class="form-control">
+        <option value="fr">Français</option>
+        <option value="en">English</option>
+        <option value="ar">العربية</option>
+      </select>
+    </div>
+    <div class="form-group full">
+      <div class="checkbox-row">
+        <label><input type="checkbox" id="setOrderingEnabled"> Activer la prise de commande en ligne</label>
+        <label><input type="checkbox" id="setDemoNotice"> Afficher le bandeau « Données de démonstration »</label>
+      </div>
+    </div>
+    <div class="form-group full">
+      <button type="submit" class="btn btn-primary" style="width:max-content;">Enregistrer les paramètres</button>
+    </div>
+  </form>
+</section>
+{% endblock %}
+{% block scripts %}<script>window.AdminApp.initSettingsPage();</script>{% endblock %}

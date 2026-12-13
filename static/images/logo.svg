@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Sidi Bou Saïd Resto">
+  <defs>
+    <linearGradient id="medBlue" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#176B87"/>
+      <stop offset="100%" stop-color="#123047"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#medBlue)"/>
+  <!-- Iconic Sidi Bou Said arched door motif -->
+  <path d="M18 50V30a14 14 0 0 1 28 0v20" fill="none" stroke="#F8F6F0" stroke-width="2.6"/>
+  <path d="M23 50V31a9 9 0 0 1 18 0v19" fill="none" stroke="#C6A15B" stroke-width="1.8"/>
+  <circle cx="32" cy="25" r="2.2" fill="#C6A15B"/>
+  <circle cx="27" cy="31" r="1.4" fill="#F8F6F0"/>
+  <circle cx="37" cy="31" r="1.4" fill="#F8F6F0"/>
+  <circle cx="25" cy="38" r="1.4" fill="#F8F6F0"/>
+  <circle cx="39" cy="38" r="1.4" fill="#F8F6F0"/>
+  <circle cx="32" cy="38" r="1.4" fill="#C6A15B"/>
+  <line x1="14" y1="50" x2="50" y2="50" stroke="#F8F6F0" stroke-width="2.4" stroke-linecap="round"/>
+</svg>

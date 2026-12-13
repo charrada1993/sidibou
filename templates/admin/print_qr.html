@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Étiquette QR — {{ table.name }}</title>
+  <style>
+    body { font-family: "Plus Jakarta Sans", Arial, sans-serif; display: grid; place-items: center; min-height: 100vh; margin: 0; background: #F8F6F0; }
+    .label { background: #fff; border: 3px solid #123047; border-radius: 20px; padding: 2rem; text-align: center; width: 320px; }
+    .brand { color: #123047; font-size: 1.4rem; font-weight: 800; margin-bottom: 0.3rem; }
+    .table-name { color: #176B87; font-size: 1.25rem; font-weight: 700; margin-bottom: 1rem; }
+    img { width: 220px; height: 220px; display: block; margin: 0 auto; }
+    .hint { margin-top: 1rem; font-size: 0.9rem; color: #5E6E7D; }
+    .code { font-size: 0.8rem; color: #C6A15B; font-weight: 700; margin-top: 0.4rem; }
+    @media print { body { background: #fff; } .no-print { display: none; } }
+  </style>
+</head>
+<body>
+  <div class="label">
+    <div class="brand">{{ settings.name if settings else 'Sidi Bou Saïd Resto' }}</div>
+    <div class="table-name">{{ table.name }}</div>
+    <img src="{{ table.qr_image_url }}" alt="QR Code {{ table.name }}">
+    <div class="hint">Scannez pour découvrir notre Smart Menu</div>
+    <div class="code">{{ table.code }}</div>
+    <button class="no-print" onclick="window.print()" style="margin-top:1.2rem; padding:0.55rem 1.2rem; background:#176B87; color:#fff; border:none; border-radius:999px; cursor:pointer;">Imprimer</button>
+  </div>
+</body>
+</html>

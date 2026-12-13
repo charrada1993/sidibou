@@ -1,0 +1,126 @@
+{% extends "admin/layout.html" %}
+{% block title %}Gestion des plats — Admin{% endblock %}
+{% block content %}
+<div class="admin-topbar">
+  <h1>Gestion des plats</h1>
+  <button type="button" class="btn btn-primary btn-sm" id="newDishBtn">+ Nouveau plat</button>
+</div>
+
+<section class="admin-panel" id="dishFormPanel" style="display:none;">
+  <div class="admin-panel-header">
+    <h2 id="dishFormTitle">Ajouter un plat</h2>
+    <button type="button" class="btn btn-outline-dark btn-sm" id="cancelDishBtn">Annuler</button>
+  </div>
+  <form id="dishForm" class="form-grid">
+    <input type="hidden" id="dishId">
+    <div class="form-group">
+      <label for="dishName">Nom (FR) *</label>
+      <input id="dishName" class="form-control" required>
+    </div>
+    <div class="form-group">
+      <label for="dishCategory">Catégorie *</label>
+      <select id="dishCategory" class="form-control" required>
+        {% for c in categories %}<option value="{{ c.id }}">{{ c.name_fr }}</option>{% endfor %}
+      </select>
+    </div>
+    <div class="form-group">
+      <label for="dishPrice">Prix (TND) *</label>
+      <input id="dishPrice" type="number" step="0.01" min="0" class="form-control" required>
+    </div>
+    <div class="form-group">
+      <label for="dishPrep">Temps de préparation (min)</label>
+      <input id="dishPrep" type="number" min="1" class="form-control">
+    </div>
+    <div class="form-group full">
+      <label for="dishShort">Description courte (FR)</label>
+      <input id="dishShort" class="form-control">
+    </div>
+    <div class="form-group full">
+      <label for="dishDesc">Description complète (FR)</label>
+      <textarea id="dishDesc" class="form-control" rows="2"></textarea>
+    </div>
+    <div class="form-group full">
+      <label for="dishIngredients">Ingrédients (FR)</label>
+      <input id="dishIngredients" class="form-control">
+    </div>
+
+    <div class="form-group">
+      <label for="dishNameEn">Nom (EN)</label>
+      <input id="dishNameEn" class="form-control">
+    </div>
+    <div class="form-group">
+      <label for="dishNameAr">Nom (AR)</label>
+      <input id="dishNameAr" class="form-control" dir="rtl">
+    </div>
+
+    <div class="form-group">
+      <label for="dishImageUrl">URL image</label>
+      <input id="dishImageUrl" class="form-control" placeholder="/static/images/dorade.jpg">
+    </div>
+    <div class="form-group">
+      <label for="dishImageFile">Ou importer une image (PNG/JPG/WEBP, max 4 Mo)</label>
+      <input id="dishImageFile" type="file" accept=".png,.jpg,.jpeg,.webp" class="form-control">
+    </div>
+    <div class="form-group">
+      <label for="dishAvailFrom">Disponible à partir de (optionnel)</label>
+      <input id="dishAvailFrom" type="time" class="form-control">
+    </div>
+    <div class="form-group">
+      <label for="dishAvailUntil">Disponible jusqu'à (optionnel)</label>
+      <input id="dishAvailUntil" type="time" class="form-control">
+    </div>
+    <div class="form-group">
+      <label for="dishBadge">Badge spécial</label>
+      <select id="dishBadge" class="form-control">
+        <option value="">Aucun</option>
+        <option value="signature">Signature</option>
+        <option value="daily_special">Plat du jour</option>
+        <option value="new">Nouveau</option>
+        <option value="popular">Populaire</option>
+        <option value="offer">Offre</option>
+      </select>
+    </div>
+
+    <div class="form-group full">
+      <label>Allergènes présents</label>
+      <div class="checkbox-row">
+        {% for a in allergens %}
+        <label><input type="checkbox" name="allergen_code" value="{{ a.code }}"> {{ a.name }}</label>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="form-group full">
+      <label>Options & labels alimentaires</label>
+      <div class="checkbox-row">
+        <label><input type="checkbox" id="dishAvailable" checked> Disponible</label>
+        <label><input type="checkbox" id="dishHidden"> Masqué</label>
+        <label><input type="checkbox" id="dishFeatured"> En vedette</label>
+        <label><input type="checkbox" id="dishPopular"> Populaire</label>
+        <label><input type="checkbox" id="dishSpecial"> Offre spéciale</label>
+        <label><input type="checkbox" id="dishAllergensVerified"> Allergènes vérifiés</label>
+        <label><input type="checkbox" id="dishVeg"> Végétarien</label>
+        <label><input type="checkbox" id="dishVegan"> Végan</label>
+        <label><input type="checkbox" id="dishGF"> Sans gluten</label>
+        <label><input type="checkbox" id="dishDF"> Sans lactose</label>
+        <label><input type="checkbox" id="dishSpicy"> Épicé</label>
+        <label><input type="checkbox" id="dishSeafood"> Fruits de mer</label>
+      </div>
+    </div>
+
+    <div class="form-group full" style="flex-direction:row; gap:.6rem;">
+      <button type="submit" class="btn btn-primary">Enregistrer</button>
+    </div>
+  </form>
+</section>
+
+<section class="admin-panel">
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>Image</th><th>Plat</th><th>Catégorie</th><th>Prix</th><th>Statut</th><th>Vues</th><th>Actions</th></tr></thead>
+      <tbody id="dishesTableBody"><tr><td colspan="7">Chargement...</td></tr></tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}<script>window.AdminApp.initDishesPage();</script>{% endblock %}

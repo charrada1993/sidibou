@@ -1,0 +1,50 @@
+{% extends "admin/layout.html" %}
+{% block title %}Tableau de bord — Admin{% endblock %}
+{% block content %}
+<div class="admin-topbar">
+  <h1>Tableau de bord</h1>
+  <a href="/admin/dishes" class="btn btn-primary btn-sm">+ Ajouter un plat</a>
+</div>
+
+<div class="kpi-grid" id="kpiGrid">
+  <div class="kpi-card"><div class="kpi-label">Plats totaux</div><div class="kpi-value" id="kpiTotalDishes">—</div></div>
+  <div class="kpi-card"><div class="kpi-label">Disponibles</div><div class="kpi-value" id="kpiAvailDishes">—</div></div>
+  <div class="kpi-card"><div class="kpi-label">Commandes en attente</div><div class="kpi-value" id="kpiPendingOrders">—</div></div>
+  <div class="kpi-card"><div class="kpi-label">Scans QR</div><div class="kpi-value" id="kpiQrScans">—</div></div>
+  <div class="kpi-card"><div class="kpi-label">Indisponibles / masqués</div><div class="kpi-value" id="kpiUnavailDishes">—</div></div>
+  <div class="kpi-card"><div class="kpi-label">Commandes totales</div><div class="kpi-value" id="kpiTotalOrders">—</div></div>
+  <div class="kpi-card"><div class="kpi-label">Terminées</div><div class="kpi-value" id="kpiCompletedOrders">—</div></div>
+  <div class="kpi-card"><div class="kpi-label">Chiffre d'affaires (hors annulées)</div><div class="kpi-value" id="kpiRevenue">—</div></div>
+</div>
+
+<div class="form-grid" style="grid-template-columns:1.2fr 0.8fr;">
+  <section class="admin-panel">
+    <div class="admin-panel-header">
+      <h2>Commandes récentes</h2>
+      <a href="/admin/orders" class="btn btn-outline-dark btn-sm">Tout voir</a>
+    </div>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead><tr><th>N°</th><th>Table</th><th>Total</th><th>Statut</th></tr></thead>
+        <tbody id="recentOrdersBody"><tr><td colspan="4">Chargement...</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="admin-panel">
+    <div class="admin-panel-header"><h2>Plats les plus consultés</h2></div>
+    <div id="popularDishesList" style="display:flex; flex-direction:column; gap:.65rem;"></div>
+  </section>
+</div>
+
+<section class="admin-panel">
+  <div class="admin-panel-header"><h2>Activité récente</h2></div>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>Date</th><th>Utilisateur</th><th>Action</th><th>Détails</th></tr></thead>
+      <tbody id="activityBody"></tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}<script>window.AdminApp.loadDashboard();</script>{% endblock %}

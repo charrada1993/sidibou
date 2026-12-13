@@ -1,0 +1,204 @@
+{% extends "base.html" %}
+{% block title %}{{ t.menu.title }} — {{ pub_settings.name }}{% endblock %}
+
+{% block head_extra %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Menu",
+  "name": {{ (pub_settings.name ~ ' — ' ~ t.menu.title) | tojson }},
+  "inLanguage": {{ lang | tojson }},
+  "hasMenuSection": [
+    {% for cat in categories %}
+    {
+      "@type": "MenuSection",
+      "name": {{ cat.name | tojson }},
+      "description": {{ (cat.description or '') | tojson }}
+    }{% if not loop.last %},{% endif %}
+    {% endfor %}
+  ]
+}
+</script>
+{% endblock %}
+
+{% block content %}
+<section class="menu-hero">
+  <div class="container menu-hero-top">
+    <div>
+      <h1>{{ t.menu.title }}</h1>
+      <p>{{ t.menu.subtitle }}</p>
+    </div>
+    {% if active_table %}
+    <div class="table-pill">📍 {{ t.hero.table_badge }} : {{ active_table.name }} ({{ active_table.code }})</div>
+    {% endif %}
+  </div>
+</section>
+
+<div class="container">
+  <section class="menu-controls" aria-label="Menu search and filters">
+    <div class="search-row">
+      <div class="search-input-wrap">
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <input type="search" id="searchInput" class="search-input" placeholder="{{ t.menu.search_placeholder }}" aria-label="{{ t.menu.search_placeholder }}">
+      </div>
+      <select id="sortSelect" class="sort-select" aria-label="{{ t.menu.sort_label }}">
+        <option value="popular">{{ t.menu.sort_popular }}</option>
+        <option value="price_asc">{{ t.menu.sort_price_asc }}</option>
+        <option value="price_desc">{{ t.menu.sort_price_desc }}</option>
+        <option value="alpha">{{ t.menu.sort_alpha }}</option>
+      </select>
+      <button type="button" id="favoritesToggle" class="btn btn-outline-dark btn-sm">♡ {{ t.menu.favorites_only }}</button>
+    </div>
+
+    <div class="diet-chips" role="group" aria-label="{{ t.menu.filters_title }}">
+      <button type="button" class="diet-chip" data-diet="vegetarian">{{ t.menu.diet_vegetarian }}</button>
+      <button type="button" class="diet-chip" data-diet="vegan">{{ t.menu.diet_vegan }}</button>
+      <button type="button" class="diet-chip" data-diet="gluten_free">{{ t.menu.diet_gluten_free }}</button>
+      <button type="button" class="diet-chip" data-diet="dairy_free">{{ t.menu.diet_dairy_free }}</button>
+      <button type="button" class="diet-chip" data-diet="spicy">{{ t.menu.diet_spicy }}</button>
+      <button type="button" class="diet-chip" data-diet="seafood">{{ t.menu.diet_seafood }}</button>
+      <button type="button" class="diet-chip" data-diet="popular">{{ t.menu.diet_popular }}</button>
+      <button type="button" id="clearFiltersBtn" class="btn btn-outline-dark btn-sm">{{ t.menu.clear_filters }}</button>
+    </div>
+
+    {% if allergens %}
+    <div class="diet-chips" role="group" aria-label="{{ t.menu.allergens }}" style="padding-top:0.2rem; border-top:1px dashed var(--gray);">
+      <span style="font-size:0.78rem; font-weight:700; color:var(--muted);">{{ t.menu.allergens }} (sans) :</span>
+      {% for a in allergens %}
+      <button type="button" class="diet-chip" data-allergen-avoid="{{ a.code }}">✕ {{ a.name }}</button>
+      {% endfor %}
+    </div>
+    {% endif %}
+  </section>
+
+  <div class="allergy-alert" role="note">
+    ⚠️ {{ t.menu.allergy_warning }}
+  </div>
+
+  <div id="unverifiedAlert" class="unverified-note" style="display:none;"></div>
+
+  <section class="rec-section" id="recommendationsSection" aria-label="{{ t.menu.rec_title }}">
+    <div class="rec-header">
+      <div>
+        <h2 style="font-size:1.3rem;">✦ {{ t.menu.rec_title }}</h2>
+        <p style="font-size:0.82rem; color:var(--muted);">{{ t.menu.rec_transparent }}</p>
+      </div>
+      <div class="diet-chips" id="recTabs" role="tablist">
+        <button type="button" class="diet-chip active" data-rec-tab="for_you">{{ t.menu.rec_for_you }}</button>
+        <button type="button" class="diet-chip" data-rec-tab="popular">{{ t.menu.rec_popular }}</button>
+        <button type="button" class="diet-chip" data-rec-tab="tunisian">{{ t.menu.rec_tunisian }}</button>
+        <button type="button" class="diet-chip" data-rec-tab="desserts">{{ t.menu.rec_desserts }}</button>
+      </div>
+    </div>
+    <div class="rec-grid" id="recGrid"></div>
+  </section>
+</div>
+
+<div class="category-bar-wrap">
+  <div class="container">
+    <div class="category-pills" id="categoryPills" role="tablist">
+      <button type="button" class="cat-pill active" data-category="all">{{ t.menu.all_categories }}</button>
+      {% for cat in categories %}
+      <button type="button" class="cat-pill" data-category="{{ cat.slug }}">{{ cat.name }}</button>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+<div class="container">
+  <div class="menu-grid" id="menuGrid" aria-live="polite">
+    <div class="empty-state">Chargement du menu...</div>
+  </div>
+</div>
+
+<!-- Dish Detail Modal -->
+<div class="modal-backdrop" id="dishModal" role="dialog" aria-modal="true" aria-labelledby="modalDishTitle">
+  <div class="modal-card">
+    <button type="button" class="modal-close" id="closeDishModal" aria-label="Close">×</button>
+    <img src="" alt="" id="modalDishImg" class="modal-media">
+    <div class="modal-body">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:1rem;">
+        <div>
+          <span id="modalDishCategory" style="font-size:0.8rem; color:var(--gold); font-weight:700; text-transform:uppercase;"></span>
+          <h2 id="modalDishTitle" style="font-size:1.55rem; margin-top:.2rem;"></h2>
+        </div>
+        <div id="modalDishPrice" class="price-tag" style="font-size:1.3rem; white-space:nowrap;"></div>
+      </div>
+      <div id="modalDishBadges" style="display:flex; flex-wrap:wrap; gap:.35rem;"></div>
+      <p id="modalDishDesc" style="color:var(--muted);"></p>
+      <div>
+        <strong style="font-size:0.88rem; color:var(--navy);">{{ t.menu.ingredients }} :</strong>
+        <p id="modalDishIngredients" style="font-size:0.88rem; color:var(--muted); margin-top:.2rem;"></p>
+      </div>
+      <div>
+        <strong style="font-size:0.88rem; color:var(--navy);">{{ t.menu.allergens }} :</strong>
+        <div id="modalDishAllergens" style="display:flex; flex-wrap:wrap; gap:.35rem; margin-top:.3rem;"></div>
+      </div>
+      <div id="modalOptionsWrap" style="display:none;">
+        <strong style="font-size:0.88rem; color:var(--navy);">{{ t.menu.options }} :</strong>
+        <div class="option-list" id="modalOptionsList" style="margin-top:.35rem;"></div>
+      </div>
+      <button type="button" id="modalAddBtn" class="btn btn-primary" style="width:100%; margin-top:.5rem;">{{ t.menu.add_to_cart }}</button>
+    </div>
+  </div>
+</div>
+
+<!-- Floating Cart Button -->
+<button type="button" class="cart-fab" id="cartFab" aria-label="{{ t.cart.title }}">
+  <span>🛒 {{ t.cart.title }}</span>
+  <span class="cart-count" id="cartCount">0</span>
+  <span id="cartFabTotal">0.00 {{ pub_settings.currency }}</span>
+</button>
+
+<!-- Cart Drawer -->
+<div class="drawer-backdrop" id="cartDrawerBackdrop" role="dialog" aria-modal="true" aria-label="{{ t.cart.title }}">
+  <div class="cart-drawer">
+    <div class="cart-header">
+      <h2 style="font-size:1.25rem;">{{ t.cart.title }}</h2>
+      <button type="button" class="btn btn-outline-dark btn-sm" id="closeCartBtn">✕</button>
+    </div>
+    {% if active_table %}
+    <div style="padding:.6rem 1.35rem; background:var(--gold-soft); font-size:0.84rem; font-weight:600; color:var(--navy);">
+      📍 {{ t.hero.table_badge }} : {{ active_table.name }}
+    </div>
+    {% endif %}
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-footer">
+      <textarea id="orderNotes" class="cart-notes" placeholder="{{ t.cart.notes_placeholder }}"></textarea>
+      <div class="cart-total-row">
+        <span>{{ t.cart.total }}</span>
+        <span id="cartTotal">0.00 {{ pub_settings.currency }}</span>
+      </div>
+      {% if pub_settings.ordering_enabled %}
+      <button type="button" id="submitOrderBtn" class="btn btn-primary" style="width:100%;">{{ t.cart.submit }}</button>
+      {% else %}
+      <div class="unverified-note" style="margin:0;">{{ t.cart.disabled_notice }}</div>
+      {% endif %}
+      <button type="button" id="whatsappOrderBtn" class="btn btn-outline-dark btn-sm" style="width:100%; display:none;">{{ t.cart.whatsapp }}</button>
+      <p class="whatsapp-note" id="whatsappNote" style="display:none;">{{ t.cart.whatsapp_note }}</p>
+      <button type="button" id="clearCartBtn" class="btn btn-outline-dark btn-sm" style="width:100%;">{{ t.cart.clear }}</button>
+    </div>
+  </div>
+</div>
+
+<!-- Order Confirmation Modal -->
+<div class="modal-backdrop" id="orderConfirmModal" role="dialog" aria-modal="true">
+  <div class="modal-card" style="padding:2rem; text-align:center;">
+    <div style="font-size:2.6rem; margin-bottom:.5rem;">✅</div>
+    <h2 style="margin-bottom:.5rem;">{{ t.cart.submitted_title }}</h2>
+    <p style="color:var(--muted); margin-bottom:1rem;">{{ t.cart.submitted_desc }}</p>
+    <div style="background:var(--ivory); border:1px solid var(--gold); border-radius:12px; padding:1rem; margin-bottom:1.25rem;">
+      <div style="font-size:0.82rem; color:var(--muted);">{{ t.cart.order_number }}</div>
+      <div id="confirmOrderNumber" style="font-size:1.5rem; font-weight:800; color:var(--navy);"></div>
+      <div id="confirmOrderTotal" style="font-size:1rem; font-weight:700; color:var(--blue); margin-top:.2rem;"></div>
+    </div>
+    <button type="button" class="btn btn-primary" id="closeConfirmBtn">{{ t.cart.close }}</button>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/cart.js"></script>
+<script src="/static/js/recommendations.js"></script>
+<script src="/static/js/menu.js"></script>
+{% endblock %}

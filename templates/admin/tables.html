@@ -1,0 +1,19 @@
+{% extends "admin/layout.html" %}
+{% block title %}Tables & QR Codes — Admin{% endblock %}
+{% block content %}
+<div class="admin-topbar">
+  <h1>Tables & QR Codes dynamiques</h1>
+</div>
+
+<section class="admin-panel">
+  <form id="tableForm" class="form-grid" style="grid-template-columns:1fr 120px 1fr auto; align-items:end;">
+    <div class="form-group"><label for="tableName">Nom de la table *</label><input id="tableName" class="form-control" placeholder="Table 05" required></div>
+    <div class="form-group"><label for="tableSeats">Places</label><input id="tableSeats" type="number" min="1" max="30" class="form-control" value="4"></div>
+    <div class="form-group"><label for="tableZone">Zone</label><input id="tableZone" class="form-control" placeholder="Terrasse"></div>
+    <button type="submit" class="btn btn-primary">+ Créer & générer QR</button>
+  </form>
+</section>
+
+<div class="qr-grid" id="qrGrid"></div>
+{% endblock %}
+{% block scripts %}<script>window.AdminApp.initTablesPage();</script>{% endblock %}

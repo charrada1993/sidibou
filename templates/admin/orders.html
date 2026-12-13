@@ -1,0 +1,21 @@
+{% extends "admin/layout.html" %}
+{% block title %}Commandes — Admin{% endblock %}
+{% block content %}
+<div class="admin-topbar">
+  <h1>Gestion des commandes</h1>
+  <select id="orderStatusFilter" class="form-control" style="max-width:220px;">
+    <option value="">Tous les statuts</option>
+    {% for st in statuses %}<option value="{{ st }}">{{ st }}</option>{% endfor %}
+  </select>
+</div>
+
+<section class="admin-panel">
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>Commande</th><th>Table</th><th>Articles</th><th>Total</th><th>Notes</th><th>Date</th><th>Statut</th></tr></thead>
+      <tbody id="ordersTableBody"><tr><td colspan="7">Chargement...</td></tr></tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}<script>window.AdminApp.initOrdersPage();</script>{% endblock %}

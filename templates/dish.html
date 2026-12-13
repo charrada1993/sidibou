@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block title %}{{ dish.name }} — {{ pub_settings.name }}{% endblock %}
+
+{% block content %}
+<section class="dish-detail-page">
+  <div class="container">
+    <a href="/menu?lang={{ lang }}" class="btn btn-outline-dark btn-sm" style="margin-bottom:1.2rem;">← {{ t.nav.menu }}</a>
+    <div class="dish-detail-grid">
+      <div>
+        <img src="{{ dish.image or '/static/images/dorade.jpg' }}" alt="{{ dish.name }}" class="dish-detail-img">
+        {% if dish.image_is_illustrative %}
+        <p style="font-size:0.78rem; color:var(--muted); margin-top:.45rem;">{{ t.menu.illustrative_img }}</p>
+        {% endif %}
+      </div>
+      <div style="display:flex; flex-direction:column; gap:.9rem;">
+        <span style="color:var(--gold); font-size:0.82rem; font-weight:700; text-transform:uppercase;">{{ dish.category_name }}</span>
+        <h1 style="font-size:clamp(1.7rem, 3vw, 2.3rem);">{{ dish.name }}</h1>
+        <div class="price-tag" style="font-size:1.5rem;">{{ dish.price }} {{ pub_settings.currency }}</div>
+        <div style="display:flex; flex-wrap:wrap; gap:.4rem;">
+          {% if dish.is_demo %}<span class="badge badge-demo">{{ t.menu.demo_tag }}</span>{% endif %}
+          {% if dish.is_available %}<span class="badge badge-green">Disponible</span>{% else %}<span class="badge badge-red">{{ t.menu.unavailable }}</span>{% endif %}
+          {% if dish.preparation_time %}<span class="badge badge-muted">⏱ {{ dish.preparation_time }} {{ t.menu.prep_time }}</span>{% endif %}
+        </div>
+        <p style="color:var(--muted);">{{ dish.description or dish.short_description }}</p>
+        <div>
+          <strong>{{ t.menu.ingredients }} :</strong>
+          <p style="color:var(--muted); font-size:0.92rem;">{{ dish.ingredients_text }}</p>
+        </div>
+        <div>
+          <strong>{{ t.menu.allergens }} :</strong>
+          {% if dish.allergens_verified %}
+            <span class="badge badge-green">{{ t.menu.allergens_verified }}</span>
+            {% if dish.allergens %}
+              <div style="display:flex; flex-wrap:wrap; gap:.35rem; margin-top:.4rem;">
+                {% for a in dish.allergens %}<span class="badge badge-muted">{{ a.name }}</span>{% endfor %}
+              </div>
+            {% else %}
+              <p style="color:var(--muted); font-size:0.88rem; margin-top:.3rem;">{{ t.menu.no_allergens }}</p>
+            {% endif %}
+          {% else %}
+            <span class="badge badge-demo">{{ t.menu.allergens_unverified }}</span>
+          {% endif %}
+        </div>
+        <div class="allergy-alert" style="margin-top:.2rem;">⚠️ {{ t.menu.allergy_warning }}</div>
+        <a href="/menu?lang={{ lang }}" class="btn btn-primary" style="align-self:flex-start;">{{ t.hero.cta_menu }}</a>
+      </div>
+    </div>
+
+    {% if related_dishes %}
+    <div style="margin-top:3rem;">
+      <h2 style="margin-bottom:1.2rem;">{{ t.menu.rec_for_you }}</h2>
+      <div class="grid-3">
+        {% for rd in related_dishes %}
+        <a href="/dish/{{ rd.id }}?lang={{ lang }}" class="dish-card">
+          <div class="dish-card-media">
+            <img src="{{ rd.image or '/static/images/dorade.jpg' }}" alt="{{ rd.name }}" loading="lazy">
+          </div>
+          <div class="dish-card-body">
+            <strong class="dish-card-title">{{ rd.name }}</strong>
+            <span class="price-tag">{{ rd.price }} {{ pub_settings.currency }}</span>
+          </div>
+        </a>
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}
