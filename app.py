@@ -48,6 +48,11 @@ def create_app(config_class=Config) -> Flask:
     with app.app_context():
         import models  # noqa: F401
         db.create_all()
+        if not app.config.get("TESTING"):
+            # Seed on boot so the app works on hosts without a pre-deploy phase
+            # (e.g. Render Free plan). ensure_seed_data is idempotent.
+            from seed import ensure_seed_data
+            ensure_seed_data()
 
     return app
 

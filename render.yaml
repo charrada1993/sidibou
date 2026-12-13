@@ -1,0 +1,28 @@
+services:
+  - type: web
+    name: sidibou
+    runtime: python
+    plan: free
+    region: oregon
+    branch: main
+    autoDeploy: true
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --bind 0.0.0.0:$PORT --workers 2 --timeout 60
+    healthCheckPath: /menu
+    envVars:
+      - key: FLASK_ENV
+        value: production
+      - key: SECRET_KEY
+        generateValue: true
+      - key: SESSION_COOKIE_SECURE
+        value: "true"
+      - key: ADMIN_USERNAME
+        value: admin
+      - key: ADMIN_EMAIL
+        value: admin@sidibousaid-resto.example
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: MAX_UPLOAD_MB
+        value: "4"
+      - key: PUBLIC_BASE_URL
+        value: ""
