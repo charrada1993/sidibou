@@ -61,3 +61,4 @@ class TestConfig(Config):
     SQLALCHEMY_DATABASE_URI = "sqlite:///:memory:"
     RATELIMIT_ENABLED = False
     SESSION_COOKIE_SECURE = False
+
